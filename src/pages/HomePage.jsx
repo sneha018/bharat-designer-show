@@ -5,6 +5,7 @@ import runwayImage from '/src/assets/images/season1/230A2395.JPG';
 import guestsImage from '/src/assets/images/season2/_Y7A7433 (1)-Bqr7O4fP.JPG';
 import season1HeroImg from '../assets/images/hero/230A1957.jpg';
 import season3AboutImg from '../assets/images/bds-aboutus.webp';
+import aboutRunwayImg from '../assets/images/hero/230A1927.JPG';
 
 const ACCENT = '#d4af37';
 const S1 = '/src/assets/images/season1/_Y7A7025.JPG';
@@ -332,12 +333,12 @@ function HomePage() {
         </div>
 
         {/* ═════ ABOUT: Clean Luxury Editorial ═════ */}
-       <section className="border-y border-white/10 bg-[#0b0b0b] px-5 py-16 text-white md:px-10 md:py-24">
+<section className="border-y border-white/10 bg-[#0b0b0b] px-5 py-16 text-white md:px-10 md:py-24">
   <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12 lg:gap-14">
     <div className="lg:col-span-6" data-scroll-item data-speed="0.07">
       <div className="bds-gold-border relative overflow-hidden border p-2">
         <img
-          src="/src/assets/images/hero/230A1927.JPG"
+          src={aboutRunwayImg}
           alt="Bharat Designer Show Runway"
           className="aspect-[4/5] w-full object-cover object-top"
         />
