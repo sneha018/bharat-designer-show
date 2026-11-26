@@ -3,6 +3,8 @@ import Meta from '../components/Meta.jsx';
 import dreamzLogo from '/src/assets/images/dreamz_logo.jpg';
 import runwayImage from '/src/assets/images/season1/230A2395.JPG';
 import guestsImage from '/src/assets/images/season2/_Y7A7433 (1)-Bqr7O4fP.JPG';
+import season1HeroImg from '../assets/images/hero/230A1957.jpg';
+import season3AboutImg from '../assets/images/bds-aboutus.webp';
 
 const ACCENT = '#d4af37';
 const S1 = '/src/assets/images/season1/_Y7A7025.JPG';
@@ -16,7 +18,7 @@ const seasons = [
     city: 'Noida',
     when: 'January 2025',
     line: 'The first runway. Established and emerging designers, with Dubai Beauty School on makeup.',
-    image: S1,
+    image: season1HeroImg,
   },
   {
     no: '02',
@@ -30,7 +32,7 @@ const seasons = [
     city: 'Delhi',
     when: '2026',
     line: 'No fixed theme, complete creative freedom. Prince Narula, Celina Jaitly and Miss Universe India 2026 Kaziah Liz Mejo walked the ramp.',
-    image: S3,
+    image: season3AboutImg,
   },
 ];
 
@@ -389,6 +391,7 @@ function HomePage() {
 </section>
 
         {/* ═════ SEASONS: pick a season, see it big ═════ */}
+  {/* ═════ SEASONS: pick a season, see it big ═════ */}
         <section id="seasons" className="bg-black px-5 py-16 text-white md:px-10 md:py-24">
           <div className="mx-auto max-w-7xl">
             <h2
@@ -402,7 +405,13 @@ function HomePage() {
             </h2>
 
             <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.1fr]">
-              <div role="tablist" aria-label="Seasons" className="border-t-2 border-white/25" data-scroll-item data-speed="0.04">
+              <div
+                role="tablist"
+                aria-label="Seasons"
+                className="border-t-2 border-white/25"
+                data-scroll-item
+                data-speed="0.04"
+              >
                 {seasons.map((x, i) => (
                   <button
                     key={x.no}
@@ -424,7 +433,11 @@ function HomePage() {
                 ))}
               </div>
 
-              <div className="border border-white/15 bg-zinc-950 p-3 text-white lg:-mt-40" data-scroll-item data-speed="-0.07">
+              <div
+                className="border border-white/15 bg-zinc-950 p-3 text-white lg:-mt-40"
+                data-scroll-item
+                data-speed="-0.07"
+              >
                 <img
                   key={s.no}
                   src={s.image}
