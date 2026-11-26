@@ -1,16 +1,38 @@
 import React from 'react';
 import Meta from '../components/Meta.jsx';
-import dreamzLogo from '/src/assets/images/dreamz_logo.jpg';
-import runwayImage from '/src/assets/images/season1/230A2395.JPG';
-import guestsImage from '/src/assets/images/season2/_Y7A7433 (1)-Bqr7O4fP.JPG';
+
+import dreamzLogo from '../assets/images/dreamz_logo.jpg';
 import season1HeroImg from '../assets/images/hero/230A1957.jpg';
+import season2Img from '../assets/images/season2/IMG_5236.JPG';
 import season3AboutImg from '../assets/images/bds-aboutus.webp';
 import aboutRunwayImg from '../assets/images/hero/230A1927.JPG';
 
+import hero1 from '../assets/images/hero/_Y7A7126.jpg';
+import hero2 from '../assets/images/hero/_Y7A7433.JPG';
+import hero3 from '../assets/images/hero/_Y7A7582 - Copy.jpg';
+import hero4 from '../assets/images/hero/8C7A8080.JPG';
+import hero5 from '../assets/images/hero/230A1252.JPG';
+import hero6 from '../assets/images/hero/230A1374.JPG';
+import hero7 from '../assets/images/hero/230A1849.JPG';
+import hero8 from '../assets/images/hero/230A1927.JPG';
+import hero9 from '../assets/images/hero/230A1992.JPG';
+import hero10 from '../assets/images/hero/230A2025.JPG';
+
+import moment1 from '../assets/images/Image-329.jpg';
+import moment2 from '../assets/images/Image-752.jpg';
+import moment3 from '../assets/images/img000.jpg';
+import moment4 from '../assets/images/Image-182.jpg';
+import moment5 from '../assets/images/Image-183.jpg';
+import moment6 from '../assets/images/Image-330.jpg';
+import moment7 from '../assets/images/Image-331.jpg';
+import moment8 from '../assets/images/Image-332.jpg';
+import moment9 from '../assets/images/Image-178.jpg';
+import moment10 from '../assets/images/Image-189.jpg';
+
 const ACCENT = '#d4af37';
-const S1 = '/src/assets/images/season1/_Y7A7025.JPG';
-const S2 = '/src/assets/images/season2/IMG_5236.JPG';
-const S3 = 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=1200'; // placeholder
+const S1 = season1HeroImg;
+const S2 = season2Img;
+const S3 = season3AboutImg;
 
 /* Facts checked against press coverage. Confirm Season 3 exact dates. */
 const seasons = [
@@ -19,7 +41,7 @@ const seasons = [
     city: 'Noida',
     when: 'January 2025',
     line: 'The first runway. Established and emerging designers, with Dubai Beauty School on makeup.',
-    image: season1HeroImg,
+    image: S1,
   },
   {
     no: '02',
@@ -33,21 +55,21 @@ const seasons = [
     city: 'Delhi',
     when: '2026',
     line: 'No fixed theme, complete creative freedom. Prince Narula, Celina Jaitly and Miss Universe India 2026 Kaziah Liz Mejo walked the ramp.',
-    image: season3AboutImg,
+    image: S3,
   },
 ];
 
 const heroImages = [
-  '/src/assets/images/hero/_Y7A7126.jpg',
-  '/src/assets/images/hero/_Y7A7433.JPG',
-  '/src/assets/images/hero/_Y7A7582 - Copy.jpg',
-  '/src/assets/images/hero/8C7A8080.JPG',
-  '/src/assets/images/hero/230A1252.JPG',
-  '/src/assets/images/hero/230A1374.JPG',
-  '/src/assets/images/hero/230A1849.JPG',
-  '/src/assets/images/hero/230A1927.JPG',
-  '/src/assets/images/hero/230A1992.JPG',
-  '/src/assets/images/hero/230A2025.JPG',
+  hero1,
+  hero2,
+  hero3,
+  hero4,
+  hero5,
+  hero6,
+  hero7,
+  hero8,
+  hero9,
+  hero10,
 ];
 
 /* Hero: two photo columns using only the hero folder images */
@@ -55,16 +77,16 @@ const colA = heroImages.filter((_, idx) => idx % 2 === 0);
 const colB = heroImages.filter((_, idx) => idx % 2 !== 0);
 
 const moments = [
-  { id: 'DUguoa8kyyv', img: '/src/assets/images/Image-329.jpg', span: 'md:col-span-2 md:row-span-2' },
-  { id: 'DTZ98X-ETFy', img: '/src/assets/images/Image-752.jpg', span: '' },
-  { id: 'DSwwBTekbKe', img: '/src/assets/images/img000.jpg', span: '' },
-  { id: 'DRw_aFIjJlp', img: '/src/assets/images/Image-182.jpg', span: 'md:row-span-2' },
-  { id: 'DSP7N4eCRBS', img: '/src/assets/images/Image-183.jpg', span: '' },
-  { id: 'DP8qS-BEWbT', img: '/src/assets/images/Image-330.jpg', span: '' },
-  { id: 'DP8K3ExEbFZ', img: '/src/assets/images/Image-331.jpg', span: 'md:col-span-2' },
-  { id: 'DP8LsMgkYOQ', img: '/src/assets/images/Image-332.jpg', span: '' },
-  { id: 'DPLp64_EbJh', img: '/src/assets/images/Image-178.jpg', span: '' },
-  { id: 'DPywk1KD0wr', img: '/src/assets/images/Image-189.jpg', span: '' },
+  { id: 'DUguoa8kyyv', img: moment1, span: 'md:col-span-2 md:row-span-2' },
+  { id: 'DTZ98X-ETFy', img: moment2, span: '' },
+  { id: 'DSwwBTekbKe', img: moment3, span: '' },
+  { id: 'DRw_aFIjJlp', img: moment4, span: 'md:row-span-2' },
+  { id: 'DSP7N4eCRBS', img: moment5, span: '' },
+  { id: 'DP8qS-BEWbT', img: moment6, span: '' },
+  { id: 'DP8K3ExEbFZ', img: moment7, span: 'md:col-span-2' },
+  { id: 'DP8LsMgkYOQ', img: moment8, span: '' },
+  { id: 'DPLp64_EbJh', img: moment9, span: '' },
+  { id: 'DPywk1KD0wr', img: moment10, span: '' },
 ];
 
 /* Your original two testimonials. Replace with real guest quotes before launch. */
@@ -333,66 +355,65 @@ function HomePage() {
         </div>
 
         {/* ═════ ABOUT: Clean Luxury Editorial ═════ */}
-<section className="border-y border-white/10 bg-[#0b0b0b] px-5 py-16 text-white md:px-10 md:py-24">
-  <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12 lg:gap-14">
-    <div className="lg:col-span-6" data-scroll-item data-speed="0.07">
-      <div className="bds-gold-border relative overflow-hidden border p-2">
-        <img
-          src={aboutRunwayImg}
-          alt="Bharat Designer Show Runway"
-          className="aspect-[4/5] w-full object-cover object-top"
-        />
-      </div>
-    </div>
+        <section className="border-y border-white/10 bg-[#0b0b0b] px-5 py-16 text-white md:px-10 md:py-24">
+          <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-6" data-scroll-item data-speed="0.07">
+              <div className="bds-gold-border relative overflow-hidden border p-2">
+                <img
+                  src={aboutRunwayImg}
+                  alt="Bharat Designer Show Runway"
+                  className="aspect-[4/5] w-full object-cover object-top"
+                />
+              </div>
+            </div>
 
-    <div className="lg:col-span-6" data-scroll-item data-speed="-0.05">
-      <p className="bds-gold-text text-[10px] font-bold uppercase tracking-[0.5em]">
-        About the Show
-      </p>
+            <div className="lg:col-span-6" data-scroll-item data-speed="-0.05">
+              <p className="bds-gold-text text-[10px] font-bold uppercase tracking-[0.5em]">
+                About the Show
+              </p>
 
-      <h2 className="bds-d mt-3 text-4xl uppercase leading-[.96] sm:text-5xl md:text-6xl">
-        Come for the fashion.
-        <br />
-        <span className="bds-gold-text">Stay for the feeling.</span>
-      </h2>
+              <h2 className="bds-d mt-3 text-4xl uppercase leading-[.96] sm:text-5xl md:text-6xl">
+                Come for the fashion.
+                <br />
+                <span className="bds-gold-text">Stay for the feeling.</span>
+              </h2>
 
-      <div className="bds-gold-bg my-7 h-px w-20" />
+              <div className="bds-gold-bg my-7 h-px w-20" />
 
-      <p className="text-sm font-light leading-7 text-white/60 md:text-base">
-        Big ideas, beautiful designs, and the joy of being together. Bharat Designer Show brings
-        art, culture, and fashion onto one stage—giving emerging and established Indian designers a
-        true runway to shine.
-      </p>
+              <p className="text-sm font-light leading-7 text-white/60 md:text-base">
+                Big ideas, beautiful designs, and the joy of being together. Bharat Designer Show brings
+                art, culture, and fashion onto one stage—giving emerging and established Indian designers a
+                true runway to shine.
+              </p>
 
-      <div className="mt-8 grid grid-cols-3 gap-4 border-y border-white/10 py-5">
-        <div>
-          <p className="bds-d bds-gold-text text-2xl md:text-3xl">03</p>
-          <p className="mt-1 text-xs font-light uppercase tracking-wider text-white/60">Seasons</p>
-        </div>
-        <div>
-          <p className="bds-d bds-gold-text text-2xl md:text-3xl">100%</p>
-          <p className="mt-1 text-xs font-light uppercase tracking-wider text-white/60">Indian Couture</p>
-        </div>
-        <div>
-          <p className="bds-d bds-gold-text text-2xl md:text-3xl">1</p>
-          <p className="mt-1 text-xs font-light uppercase tracking-wider text-white/60">Grand Stage</p>
-        </div>
-      </div>
+              <div className="mt-8 grid grid-cols-3 gap-4 border-y border-white/10 py-5">
+                <div>
+                  <p className="bds-d bds-gold-text text-2xl md:text-3xl">03</p>
+                  <p className="mt-1 text-xs font-light uppercase tracking-wider text-white/60">Seasons</p>
+                </div>
+                <div>
+                  <p className="bds-d bds-gold-text text-2xl md:text-3xl">100%</p>
+                  <p className="mt-1 text-xs font-light uppercase tracking-wider text-white/60">Indian Couture</p>
+                </div>
+                <div>
+                  <p className="bds-d bds-gold-text text-2xl md:text-3xl">1</p>
+                  <p className="mt-1 text-xs font-light uppercase tracking-wider text-white/60">Grand Stage</p>
+                </div>
+              </div>
 
-      <div className="mt-8">
-        <a
-          href="/gallery"
-          className="bds-gold-bg inline-block rounded-full px-8 py-3.5 text-sm font-medium text-black transition hover:brightness-110"
-        >
-          See the gallery
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
+              <div className="mt-8">
+                <a
+                  href="/gallery"
+                  className="bds-gold-bg inline-block rounded-full px-8 py-3.5 text-sm font-medium text-black transition hover:brightness-110"
+                >
+                  See the gallery
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* ═════ SEASONS: pick a season, see it big ═════ */}
-  {/* ═════ SEASONS: pick a season, see it big ═════ */}
         <section id="seasons" className="bg-black px-5 py-16 text-white md:px-10 md:py-24">
           <div className="mx-auto max-w-7xl">
             <h2
@@ -422,9 +443,7 @@ function HomePage() {
                     onClick={() => setTab(i)}
                     onMouseEnter={() => setTab(i)}
                     className={`flex w-full items-baseline gap-5 border-b-2 border-white/25 px-3 py-5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5d35e] ${
-                      tab === i
-                        ? 'bds-gold-bg text-black'
-                        : 'text-white hover:bg-white/10'
+                      tab === i ? 'bds-gold-bg text-black' : 'text-white hover:bg-white/10'
                     }`}
                   >
                     <span className="bds-d text-2xl md:text-4xl">{x.no}</span>
@@ -449,9 +468,7 @@ function HomePage() {
                   <p className="bds-gold-text text-sm font-medium">
                     Season {s.no} · {s.when}
                   </p>
-                  <p className="mt-2 text-sm font-light leading-7 text-white/60">
-                    {s.line}
-                  </p>
+                  <p className="mt-2 text-sm font-light leading-7 text-white/60">{s.line}</p>
                   <a
                     href="/gallery"
                     className="bds-gold-text mt-3 inline-block text-sm font-medium underline underline-offset-4"
@@ -477,7 +494,11 @@ function HomePage() {
           </span>
 
           <div className="relative z-10 mx-auto max-w-[1400px]">
-            <div className="mb-10 flex flex-wrap items-end justify-between gap-5 px-5 md:px-10" data-scroll-item data-speed="0.04">
+            <div
+              className="mb-10 flex flex-wrap items-end justify-between gap-5 px-5 md:px-10"
+              data-scroll-item
+              data-speed="0.04"
+            >
               <div>
                 <h2 className="bds-d text-4xl uppercase leading-[.96] sm:text-5xl md:text-6xl">
                   The <span className="bds-gold-text">moments</span>
@@ -518,13 +539,17 @@ function HomePage() {
                     key={m.id}
                     aria-hidden={!centre}
                     style={{
-                      transform: `translateX(calc(-50% + ${d * 58}%)) scale(${1 - ad * 0.16}) rotateY(${-d * 16}deg)`,
+                      transform: `translateX(calc(-50% + ${d * 58}%)) scale(${1 - ad * 0.16}) rotateY(${
+                        -d * 16
+                      }deg)`,
                       zIndex: 10 - ad,
                       opacity: ad <= 2 ? 1 - ad * 0.22 : 0,
                       pointerEvents: ad <= 2 ? 'auto' : 'none',
                     }}
                     className={`absolute left-1/2 top-0 aspect-[9/16] w-[56vw] overflow-hidden rounded-3xl border-2 bg-neutral-900 transition-all duration-700 ease-out sm:w-[250px] md:w-[270px] ${
-                      centre ? 'border-[#e8be48] shadow-[0_0_60px_rgba(217,167,56,.32)]' : 'border-white/10'
+                      centre
+                        ? 'border-[#e8be48] shadow-[0_0_60px_rgba(217,167,56,.32)]'
+                        : 'border-white/10'
                     }`}
                   >
                     {centre && playing === m.id ? (
@@ -546,13 +571,22 @@ function HomePage() {
                         <img src={m.img} alt="" loading="lazy" className="h-full w-full object-cover" />
                         <span
                           className={`absolute inset-0 ${
-                            centre ? 'bg-gradient-to-t from-black/70 via-transparent to-black/30' : 'bg-black/55'
+                            centre
+                              ? 'bg-gradient-to-t from-black/70 via-transparent to-black/30'
+                              : 'bg-black/55'
                           }`}
                         />
                         {centre && (
                           <>
                             <span className="absolute left-3 top-3 flex items-center gap-2 rounded-full bg-black/60 px-3 py-1.5 text-xs font-normal text-[#f5d35e] backdrop-blur-sm">
-                              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                              <svg
+                                viewBox="0 0 24 24"
+                                className="h-4 w-4"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                aria-hidden="true"
+                              >
                                 <rect x="3" y="3" width="18" height="18" rx="5" />
                                 <circle cx="12" cy="12" r="4" />
                                 <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
@@ -639,7 +673,12 @@ function HomePage() {
               </div>
             </div>
 
-            <div className="relative mr-6 h-[390px] md:h-[410px]" aria-live="polite" data-scroll-item data-speed="-0.06">
+            <div
+              className="relative mr-6 h-[390px] md:h-[410px]"
+              aria-live="polite"
+              data-scroll-item
+              data-speed="-0.06"
+            >
               {testimonials.map((x, i) => {
                 const off = (i - ti + n) % n;
                 const front = off === 0;
@@ -649,12 +688,16 @@ function HomePage() {
                     aria-hidden={!front}
                     onClick={() => setTi((ti + 1) % n)}
                     style={{
-                      transform: front ? 'none' : `translate(${off * 22}px, ${off * 22}px) rotate(${off * 3}deg)`,
+                      transform: front
+                        ? 'none'
+                        : `translate(${off * 22}px, ${off * 22}px) rotate(${off * 3}deg)`,
                       zIndex: n - off,
                       opacity: off > 2 ? 0 : 1,
                     }}
                     className={`absolute inset-0 flex cursor-pointer flex-col justify-between rounded-[2rem] p-7 transition-all duration-700 md:p-9 ${
-                      front ? 'bds-gold-bg text-black' : 'bds-gold-border border bg-[#1a1a1a] text-white'
+                      front
+                        ? 'bds-gold-bg text-black'
+                        : 'bds-gold-border border bg-[#1a1a1a] text-white'
                     }`}
                   >
                     <span className="bds-d text-6xl leading-[.6]">“</span>
@@ -680,7 +723,10 @@ function HomePage() {
         </section>
 
         {/* ═════ TRUSTED BRANDS: Creative Dual-Row Marquee + Filter ═════ */}
-        <section className="bds-gold-border overflow-hidden border-t bg-[#0b0b0b] py-16 text-white md:py-24" aria-label="Trusted brands">
+        <section
+          className="bds-gold-border overflow-hidden border-t bg-[#0b0b0b] py-16 text-white md:py-24"
+          aria-label="Trusted brands"
+        >
           <div className="mx-auto max-w-[1400px] px-5 md:px-10" data-scroll-item data-speed="0.04">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
@@ -730,134 +776,52 @@ function HomePage() {
             >
               {[...filteredBrands, ...filteredBrands, ...filteredBrands].map((item, i) => (
                 <div
-                  key={`row1-${item.name}-${i}`}
-                  className={`flex h-28 w-72 shrink-0 items-center justify-between gap-4 rounded-2xl border px-5 py-4 transition-all duration-300 ${
-                    item.kind === 'partner'
-                      ? 'bds-gold-bg border-[#f5d35e] text-black shadow-[0_8px_30px_rgba(217,167,56,0.25)]'
-                      : 'border-white/10 bg-black/80 text-white hover:border-[#c99824]/70'
-                  }`}
+                  key={`r1-${i}`}
+                  className="bds-gold-border flex items-center gap-3 rounded-full border bg-black/80 px-5 py-3"
                 >
-                  <div className="min-w-0">
-                    <span
-                      className={`block text-[10px] font-light uppercase tracking-[0.2em] ${
-                        item.kind === 'partner' ? 'text-black/80' : 'text-[#e8be48]'
-                      }`}
-                    >
-                      {item.tag}
-                    </span>
-                    <p className="bds-d mt-1 truncate text-xl uppercase leading-tight">
-                      {item.name}
-                    </p>
-                  </div>
-
-                  {item.logo ? (
+                  {item.logo && (
                     <img
                       src={item.logo}
-                      alt=""
-                      className="h-11 w-11 shrink-0 rounded-full border border-white/25 bg-black/40 object-contain p-1"
+                      alt={item.name}
+                      className="h-7 w-7 rounded-full object-cover"
                     />
-                  ) : (
-                    <span
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-normal ${
-                        item.kind === 'partner'
-                          ? 'bg-black/20 text-black'
-                          : 'bds-gold-border border text-[#f5d35e]'
-                      }`}
-                    >
-                      {item.kind === 'partner' ? '★' : '↗'}
-                    </span>
                   )}
+                  <span className="bds-d text-lg uppercase text-white">{item.name}</span>
+                  <span className="bds-gold-text text-[10px] font-medium uppercase tracking-widest">
+                    · {item.tag}
+                  </span>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Row 2: Moves Right (Opposite Direction) */}
+          {/* Row 2: Moves Right */}
           <div className="group relative mt-4 overflow-hidden">
             <div
               className="flex w-max gap-4 whitespace-nowrap group-hover:[animation-play-state:paused]"
-              style={{ animation: 'bds-tickr 34s linear infinite' }}
+              style={{ animation: 'bds-tickr 32s linear infinite' }}
             >
-              {[...filteredBrandsReversed, ...filteredBrandsReversed, ...filteredBrandsReversed].map((item, i) => (
-                <div
-                  key={`row2-${item.name}-${i}`}
-                  className={`flex h-24 w-64 shrink-0 items-center justify-between gap-3 rounded-2xl border px-5 py-3 transition-all duration-300 ${
-                    item.kind === 'partner'
-                      ? 'bds-gold-border bg-[#1a1407] text-white'
-                      : 'border-white/10 bg-black/60 text-white/85 hover:border-[#c99824]/60'
-                  }`}
-                >
-                  <div className="min-w-0">
-                    <span className="bds-gold-text block text-[10px] font-light uppercase tracking-[0.2em]">
-                      {item.tag}
+              {[...filteredBrandsReversed, ...filteredBrandsReversed, ...filteredBrandsReversed].map(
+                (item, i) => (
+                  <div
+                    key={`r2-${i}`}
+                    className="bds-gold-border flex items-center gap-3 rounded-full border bg-black/80 px-5 py-3"
+                  >
+                    {item.logo && (
+                      <img
+                        src={item.logo}
+                        alt={item.name}
+                        className="h-7 w-7 rounded-full object-cover"
+                      />
+                    )}
+                    <span className="bds-d text-lg uppercase text-white">{item.name}</span>
+                    <span className="bds-gold-text text-[10px] font-medium uppercase tracking-widest">
+                      · {item.tag}
                     </span>
-                    <p className="bds-d mt-0.5 truncate text-lg uppercase leading-tight">
-                      {item.name}
-                    </p>
                   </div>
-                  <span className="bds-gold-bg h-2 w-2 shrink-0 rounded-full" />
-                </div>
-              ))}
+                )
+              )}
             </div>
-          </div>
-        </section>
-
-        {/* ═════ ORGANISER: Editorial Credit Masthead ═════ */}
-        <section className="px-5 pb-20 md:px-10">
-          <div
-            data-scroll-item
-            data-speed="0.05"
-            className="mx-auto max-w-5xl border-t border-b border-white/15 py-8"
-          >
-            <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-              <div className="flex items-center gap-4">
-                <img
-                  src={dreamzLogo}
-                  alt="Dreamz Production House"
-                  className="h-12 w-12 shrink-0 rounded-lg object-contain"
-                />
-                <div>
-                  <span className="bds-gold-text text-[10px] font-bold uppercase tracking-[0.4em]">
-                    Official Organiser
-                  </span>
-                  <p className="bds-d text-2xl uppercase text-white">Dreamz Production House</p>
-                </div>
-              </div>
-
-              <p className="max-w-md text-sm font-light leading-7 text-white/60">
-                Founded by <span className="text-white">Sharad Chaudhary</span>, with over a decade of
-                experience in fashion shows, beauty pageants and celebrity management.
-              </p>
-
-              <a
-                href="https://www.dreamzproductionhouse.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bds-gold-border rounded-full border px-6 py-2.5 text-sm font-medium text-white transition hover:bg-[#c99824]/25"
-              >
-                Visit Dreamz
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* ═════ FINALE ═════ */}
-        <section className="relative isolate overflow-hidden">
-          <img src={guestsImage} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
-          <div className="absolute inset-0 -z-10 bg-black/70" />
-          <div className="mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-32" data-scroll-item data-speed="0.06">
-            <h2 className="bds-d max-w-4xl text-4xl uppercase leading-[.96] sm:text-5xl md:text-6xl">
-              Take your place in <span className="bds-gold-text">the story.</span>
-            </h2>
-            <p className="mt-6 max-w-md text-sm font-light leading-7 text-white/75 md:text-base">
-              Designers, models and guests: tell us you are interested and we will get in touch.
-            </p>
-            <a
-              href="/contact"
-              className="bds-gold-bg mt-8 inline-block rounded-full px-9 py-3.5 text-sm font-medium text-black transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f5d35e]"
-            >
-              Register via contact
-            </a>
           </div>
         </section>
       </div>
