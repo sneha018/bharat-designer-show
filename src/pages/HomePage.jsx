@@ -5,7 +5,7 @@ import dreamzLogo from '../assets/images/dreamz_logo.jpg';
 import season1HeroImg from '../assets/images/hero/230A1957.jpg';
 import season2Img from '../assets/images/season2/IMG_5236.JPG';
 import season3AboutImg from '../assets/images/bds-aboutus.webp';
-import aboutRunwayImg from '../assets/images/hero/230A1927.JPG';
+import aboutRunwayImg from '../assets/images/hero/230A1927.jpg';
 
 import hero1 from '../assets/images/hero/_Y7A7126.jpg';
 import hero2 from '../assets/images/hero/_Y7A7433.JPG';
@@ -14,7 +14,7 @@ import hero4 from '../assets/images/hero/8C7A8080.JPG';
 import hero5 from '../assets/images/hero/230A1252.JPG';
 import hero6 from '../assets/images/hero/230A1374.JPG';
 import hero7 from '../assets/images/hero/230A1849.JPG';
-import hero8 from '../assets/images/hero/230A1927.JPG';
+import hero8 from '../assets/images/hero/230A1927.jpg';
 import hero9 from '../assets/images/hero/230A1992.JPG';
 import hero10 from '../assets/images/hero/230A2025.JPG';
 
