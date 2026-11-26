@@ -44,6 +44,61 @@ const subjects = [
   'Model Application',
 ];
 
+function useContinuousScrollMotion() {
+  const pageRef = React.useRef(null);
+  const [progress, setProgress] = React.useState(0);
+
+  React.useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let rafId = null;
+
+    const updateMotion = () => {
+      const vh = window.innerHeight || 1;
+      const docHeight = document.documentElement.scrollHeight - vh;
+      const scrollY = window.scrollY;
+
+      setProgress(docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0);
+
+      const items = document.querySelectorAll('[data-scroll-item]');
+      items.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        const speed = parseFloat(el.getAttribute('data-speed') || '0.06');
+        const axis = el.getAttribute('data-axis') || 'y';
+        const centerOffset = rect.top + rect.height * 0.5 - vh * 0.5;
+        const clamped = Math.max(-vh, Math.min(vh, centerOffset));
+        const shift = -clamped * speed;
+
+        if (axis === 'x') {
+          el.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
+        } else {
+          el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
+        }
+      });
+
+      rafId = null;
+    };
+
+    const handleScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateMotion);
+      }
+    };
+
+    updateMotion();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  return { pageRef, progress };
+}
+
 function ContactPage() {
   const [form, setForm] = useState({
     name: '',
@@ -53,6 +108,7 @@ function ContactPage() {
     message: '',
   });
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+  const { pageRef, progress } = useContinuousScrollMotion();
 
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -79,22 +135,53 @@ function ContactPage() {
         description="Get in touch with Bharat Designer Show — registrations, designer applications, partnerships and press."
       />
 
-      <section className="relative overflow-hidden bg-[#020202] text-white">
+      <style>{`
+        .bds-gold-bg {
+          background-image: linear-gradient(115deg, #6e470b 0%, #9e6b14 22%, #f5d35e 48%, #c99824 72%, #7d520d 100%);
+        }
+        .bds-gold-text {
+          background-image: linear-gradient(115deg, #9c6a13 0%, #f7dc72 48%, #c59320 100%);
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+        }
+        .bds-gold-border {
+          border-color: rgba(217, 167, 56, 0.45);
+        }
+
+        [data-scroll-item] {
+          transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+          will-change: transform;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          [data-scroll-item] { transform: none !important; transition: none !important; }
+        }
+      `}</style>
+
+      {/* Top Scroll Progress Line */}
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] bg-white/10">
+        <div
+          className="bds-gold-bg h-full transition-[width] duration-100 ease-out"
+          style={{ width: `${progress}%` }}
+        />
+      </div>
+
+      <section ref={pageRef} className="relative overflow-hidden bg-[#020202] text-white">
         {/* ── Background decoration ── */}
-        <div className="pointer-events-none absolute -top-40 left-1/4 h-[500px] w-[500px] rounded-full bg-[#D4AF37]/5 blur-[140px]" />
-        <div className="pointer-events-none absolute -bottom-40 right-1/4 h-[400px] w-[400px] rounded-full bg-[#e41779]/5 blur-[120px]" />
+        <div className="pointer-events-none absolute -top-40 left-1/4 h-[500px] w-[500px] rounded-full bg-[#D4AF37]/10 blur-[140px]" />
+        <div className="pointer-events-none absolute -bottom-40 right-1/4 h-[400px] w-[400px] rounded-full bg-[#c99824]/10 blur-[120px]" />
 
         <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 md:px-12 md:py-28">
-
           {/* ── Hero heading ── */}
-          <div className="mb-16 max-w-3xl">
-            <p className="mb-4 flex items-center gap-3 text-[9px] font-semibold uppercase tracking-[0.3em] text-[#D4AF37]">
-              <span className="h-px w-8 bg-[#D4AF37]/60" />
+          <div className="mb-16 max-w-3xl" data-scroll-item data-speed="0.05">
+            <p className="bds-gold-text mb-4 flex items-center gap-3 text-[9px] font-semibold uppercase tracking-[0.3em]">
+              <span className="bds-gold-bg h-px w-8" />
               Get in touch
             </p>
             <h1 className="font-serif text-5xl leading-[0.95] tracking-[-0.03em] sm:text-6xl md:text-7xl">
               Let&rsquo;s start a <br />
-              <span className="italic text-[#D4AF37]">conversation.</span>
+              <span className="bds-gold-text italic">conversation.</span>
             </h1>
             <p className="mt-6 max-w-lg text-sm leading-relaxed text-white/60 md:text-base">
               Whether you want to register for Season 03, apply as a designer,
@@ -104,9 +191,8 @@ function ContactPage() {
 
           {/* ── Main grid: form + info ── */}
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-
             {/* ── LEFT: Contact info cards ── */}
-            <div className="space-y-8 lg:col-span-5">
+            <div className="space-y-8 lg:col-span-5" data-scroll-item data-speed="0.04">
               <div className="space-y-4">
                 {contactDetails.map((item) => (
                   <a
@@ -114,13 +200,13 @@ function ContactPage() {
                     href={item.href}
                     target={item.label === 'Visit Us' ? '_blank' : undefined}
                     rel={item.label === 'Visit Us' ? 'noopener noreferrer' : undefined}
-                    className="group flex items-start gap-4 rounded-xl border border-white/10 bg-white/[0.02] p-5 transition-all duration-300 hover:border-[#D4AF37]/40 hover:bg-white/[0.04]"
+                    className="group flex items-start gap-4 rounded-xl border border-white/10 bg-white/[0.02] p-5 transition-all duration-300 hover:border-[#c99824]/60 hover:bg-white/[0.04]"
                   >
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#D4AF37]/30 bg-[#D4AF37]/5 text-[#D4AF37] transition-colors group-hover:bg-[#D4AF37]/10">
+                    <span className="bds-gold-border flex h-11 w-11 shrink-0 items-center justify-center rounded-full border bg-[#c99824]/10 text-[#f5d35e] transition-colors group-hover:bg-[#c99824]/20">
                       {item.icon}
                     </span>
                     <div>
-                      <p className="mb-1 text-[9px] uppercase tracking-[0.25em] text-[#D4AF37]">
+                      <p className="bds-gold-text mb-1 text-[9px] uppercase tracking-[0.25em]">
                         {item.label}
                       </p>
                       <p className="text-sm text-white/85 transition-colors group-hover:text-white">
@@ -133,7 +219,7 @@ function ContactPage() {
 
               {/* Social block */}
               <div className="rounded-xl border border-white/10 bg-white/[0.02] p-6">
-                <p className="mb-4 text-[9px] uppercase tracking-[0.28em] text-[#D4AF37]">
+                <p className="bds-gold-text mb-4 text-[9px] uppercase tracking-[0.28em]">
                   Follow the show
                 </p>
                 <div className="flex flex-wrap gap-3">
@@ -147,7 +233,7 @@ function ContactPage() {
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-full border border-white/15 px-4 py-2 text-[10px] uppercase tracking-[0.18em] text-white/70 transition-all hover:border-[#D4AF37] hover:text-[#D4AF37]"
+                      className="rounded-full border border-white/15 px-4 py-2 text-[10px] uppercase tracking-[0.18em] text-white/70 transition-all hover:border-[#c99824]/70 hover:text-[#f5d35e]"
                     >
                       {s.label} ↗
                     </a>
@@ -156,8 +242,8 @@ function ContactPage() {
               </div>
 
               {/* Response promise */}
-              <div className="flex items-start gap-3 rounded-xl border border-[#e41779]/20 bg-[#e41779]/[0.04] p-5">
-                <span className="mt-0.5 text-[#e41779]">✦</span>
+              <div className="bds-gold-border flex items-start gap-3 rounded-xl border bg-[#c99824]/[0.06] p-5">
+                <span className="bds-gold-text mt-0.5">✦</span>
                 <p className="text-xs leading-relaxed text-white/60">
                   We reply to every message within <span className="text-white">24–48 hours</span>.
                   For urgent press inquiries, please mark your subject accordingly.
@@ -166,7 +252,7 @@ function ContactPage() {
             </div>
 
             {/* ── RIGHT: Form ── */}
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7" data-scroll-item data-speed="-0.04">
               <form
                 onSubmit={handleSubmit}
                 className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8 md:p-10"
@@ -192,7 +278,7 @@ function ContactPage() {
                       value={form.name}
                       onChange={handleChange}
                       placeholder="Your name"
-                      className="w-full rounded-lg border border-white/15 bg-black/40 px-4 py-3 text-sm text-white placeholder-white/30 outline-none transition focus:border-[#D4AF37]/70 focus:bg-black/60"
+                      className="w-full rounded-lg border border-white/15 bg-black/40 px-4 py-3 text-sm text-white placeholder-white/30 outline-none transition focus:border-[#c99824] focus:bg-black/60"
                     />
                   </div>
 
@@ -209,7 +295,7 @@ function ContactPage() {
                       value={form.email}
                       onChange={handleChange}
                       placeholder="your@email.com"
-                      className="w-full rounded-lg border border-white/15 bg-black/40 px-4 py-3 text-sm text-white placeholder-white/30 outline-none transition focus:border-[#D4AF37]/70 focus:bg-black/60"
+                      className="w-full rounded-lg border border-white/15 bg-black/40 px-4 py-3 text-sm text-white placeholder-white/30 outline-none transition focus:border-[#c99824] focus:bg-black/60"
                     />
                   </div>
 
@@ -225,7 +311,7 @@ function ContactPage() {
                       value={form.phone}
                       onChange={handleChange}
                       placeholder="+91 ..."
-                      className="w-full rounded-lg border border-white/15 bg-black/40 px-4 py-3 text-sm text-white placeholder-white/30 outline-none transition focus:border-[#D4AF37]/70 focus:bg-black/60"
+                      className="w-full rounded-lg border border-white/15 bg-black/40 px-4 py-3 text-sm text-white placeholder-white/30 outline-none transition focus:border-[#c99824] focus:bg-black/60"
                     />
                   </div>
 
@@ -239,7 +325,7 @@ function ContactPage() {
                       name="subject"
                       value={form.subject}
                       onChange={handleChange}
-                      className="w-full appearance-none rounded-lg border border-white/15 bg-black/40 px-4 py-3 text-sm text-white outline-none transition focus:border-[#D4AF37]/70 focus:bg-black/60"
+                      className="w-full appearance-none rounded-lg border border-white/15 bg-black/40 px-4 py-3 text-sm text-white outline-none transition focus:border-[#c99824] focus:bg-black/60"
                     >
                       {subjects.map((s) => (
                         <option key={s} value={s} className="bg-[#0a0a0a]">
@@ -262,7 +348,7 @@ function ContactPage() {
                       value={form.message}
                       onChange={handleChange}
                       placeholder="Tell us a little about your inquiry..."
-                      className="w-full resize-none rounded-lg border border-white/15 bg-black/40 px-4 py-3 text-sm text-white placeholder-white/30 outline-none transition focus:border-[#D4AF37]/70 focus:bg-black/60"
+                      className="w-full resize-none rounded-lg border border-white/15 bg-black/40 px-4 py-3 text-sm text-white placeholder-white/30 outline-none transition focus:border-[#c99824] focus:bg-black/60"
                     />
                   </div>
                 </div>
@@ -272,19 +358,19 @@ function ContactPage() {
                   <button
                     type="submit"
                     disabled={status === 'sending'}
-                    className="group inline-flex items-center gap-3 rounded-full bg-[#D4AF37] px-7 py-3.5 text-[10px] font-bold uppercase tracking-[0.2em] text-black transition hover:bg-white disabled:opacity-60"
+                    className="bds-gold-bg group inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-[10px] font-bold uppercase tracking-[0.2em] text-black transition hover:brightness-110 disabled:opacity-60"
                   >
                     {status === 'sending' ? 'Sending…' : status === 'sent' ? 'Message Sent ✓' : 'Send Message'}
                     <span className="transition-transform group-hover:translate-x-1">→</span>
                   </button>
 
                   {status === 'sent' && (
-                    <p className="text-xs text-[#D4AF37]">
+                    <p className="bds-gold-text text-xs">
                       Thank you — we&rsquo;ll be in touch shortly.
                     </p>
                   )}
                   {status === 'error' && (
-                    <p className="text-xs text-[#e41779]">
+                    <p className="text-xs text-[#f5d35e]">
                       Something went wrong. Please email us directly.
                     </p>
                   )}

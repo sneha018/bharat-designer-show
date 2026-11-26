@@ -2,7 +2,7 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
 /* Your Custom Global Styles */
 html, body { 
     overflow-x: hidden; 
@@ -11,7 +11,16 @@ html, body {
     /* 1. Set the default font to match the modern part of the logo */
     font-family: 'Inter', sans-serif; 
 }
+.bds-d {
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
 
+.bds-b {
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+}
 .page-wrapper { 
     overflow-x: hidden; 
     width: 100%; 
