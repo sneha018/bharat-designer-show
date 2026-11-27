@@ -28,6 +28,7 @@ import PrivacyPage from './pages/PrivacyPage.jsx';
 import TermsPage from './pages/TermsPage.jsx';
 import Season1 from './pages/Season1.jsx';
 import Season2 from './pages/Season2.jsx';
+import Season3 from './pages/Season3.jsx';
 
 import ModelsPage from './pages/ModelsPage.jsx';
 import ShowDirectorsPage from './pages/ShowDirectorsPage.jsx';
@@ -85,9 +86,9 @@ const App = () => {
     case '/terms': Component = TermsPage; break;
     case '/season1': Component = Season1; break; 
     case '/season2': Component = Season2; break;
+    case '/season3': Component = Season3; break;
 
-
-case '/models': Component = ModelsPage; break;
+    case '/models': Component = ModelsPage; break;
     case '/show-directors': Component = ShowDirectorsPage; break;
     case '/hair-and-makeup': Component = HairMakeupPage; break;
     case '/model-manager': Component = ModelManagerPage; break;
@@ -95,7 +96,6 @@ case '/models': Component = ModelsPage; break;
     // case '/led-visuals': Component = LedVisualsPage; break;
     case '/stylists': Component = StylistsPage; break;
     case '/registration': Component = RegistrationPage; break;
-    
     
     default: Component = HomePage;
   }
@@ -119,7 +119,7 @@ case '/models': Component = ModelsPage; break;
         {/* 4. Add default Meta tags for the whole site. These can be overridden by individual pages. */}
         <Meta />
         <CustomCursor />
-<WhatsAppButton />
+        <WhatsAppButton />
         {!isLoaded && <Preloader onComplete={handleLoadComplete} />}
 
         <div ref={contentRef} style={{ visibility: 'hidden' }}>

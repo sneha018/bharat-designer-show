@@ -1,55 +1,232 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Meta from '../components/Meta.jsx';
 
-// --- Import Videos ---
 import g1 from '../assets/videos/g1.mp4';
+import season1HeroImg from '../assets/images/hero/230A1957.jpg';
+import season2Img from '../assets/images/season2/IMG_5236.JPG';
+import season3AboutImg from '../assets/images/bds-aboutus.webp';
+import aboutRunwayImg from '../assets/images/hero/230A1927.jpg';
 
-// Ramp Photos Imports
-import ramp_img1 from '../assets/images/ramp/ramp1.JPG';
-import ramp_img2 from '../assets/images/ramp/ramp2.JPG';
-import ramp_img3 from '../assets/images/ramp/ramp3.JPG';
-import ramp_img4 from '../assets/images/ramp/ramp4.JPG';
-import ramp_img5 from '../assets/images/ramp/ramp5.JPG';
-import ramp_img6 from '../assets/images/ramp/ram6.JPG';
-import ramp_img7 from '../assets/images/ramp/ramp7.JPG';
-import ramp_img8 from '../assets/images/ramp/ramp8.JPG';
-import ramp_img9 from '../assets/images/ramp/ramp9.JPG';
-import ramp_img10 from '../assets/images/ramp/ramp10.JPG';
-import ramp_img11 from '../assets/images/ramp/ramp11.JPG';
-import ramp_img12 from '../assets/images/ramp/ramp12.JPG';
-import ramp_img13 from '../assets/images/ramp/ramp13.JPG';
-import ramp_img14 from '../assets/images/ramp/ramp14.JPG';
-import ramp_img15 from '../assets/images/ramp/ramp15.JPG';
-import ramp_img16 from '../assets/images/ramp/ramp16.JPG';
-import ramp_img17 from '../assets/images/ramp/ramp17.JPG';
-import ramp_img18 from '../assets/images/ramp/ramp18.JPG';
-import ramp_img19 from '../assets/images/ramp/ramp19.JPG';
-import ramp_img20 from '../assets/images/ramp/ramp20.JPG';
+import moment1 from '../assets/images/Image-329.jpg';
+import moment2 from '../assets/images/Image-752.jpg';
+import moment3 from '../assets/images/img000.jpg';
+import moment4 from '../assets/images/Image-182.jpg';
+import moment5 from '../assets/images/Image-183.jpg';
+import moment6 from '../assets/images/Image-330.jpg';
+import moment7 from '../assets/images/Image-331.jpg';
+import moment8 from '../assets/images/Image-332.jpg';
+import moment9 from '../assets/images/Image-178.jpg';
+import moment10 from '../assets/images/Image-189.jpg';
 
-const rampImages = [
-  ramp_img1,
-  ramp_img2,
-  ramp_img3,
-  ramp_img4,
-  ramp_img5,
-  ramp_img6,
-  ramp_img7,
-  ramp_img8,
-  ramp_img9,
-  ramp_img10,
-  ramp_img11,
-  ramp_img12,
-  ramp_img13,
-  ramp_img14,
-  ramp_img15,
-  ramp_img16,
-  ramp_img17,
-  ramp_img18,
-  ramp_img19,
-  ramp_img20,
+const DRIVE_VIDEO_LINKS = [
+  'https://drive.google.com/file/d/1OU2cdgOPDitVo6eyYKaFe_VS06T8BeAl/view?usp=sharing',
+  'https://drive.google.com/file/d/1aescL-mdYxS70Gwk6yg2_5A_-kG-6E02/view?usp=sharing',
+  'https://drive.google.com/file/d/1LRW_UiaqtRREjZZIAmF7r2RGuX3dHr7S/view?usp=sharing',
+  'https://drive.google.com/file/d/17xvF-9fCNyFQp5YV_BEQwA1E9SbK3Nzh/view?usp=sharing',
+  'https://drive.google.com/file/d/1MC4HFtHscsGziQNYA-cQy0LXMrxo_euG/view?usp=sharing',
+  'https://drive.google.com/file/d/1f7qj6y42nenV_1USwEkQC-2NixgAAdwl/view?usp=sharing',
+  'https://drive.google.com/file/d/1pGyTbdR28phkzbVkOymWCtvbvLCBLiCG/view?usp=sharing',
+  'https://drive.google.com/file/d/1ajo5r1Zrb3pacjH70r_9Hvt-bzIANM94/view?usp=sharing',
+  'https://drive.google.com/file/d/1Ua6iDvQB9Cw2nRhASq-NK1HwnRxrG0AG/view?usp=sharing',
+  'https://drive.google.com/file/d/1cJQcWnq3eYWsXoqp3jjW8XWYf_GOPKqo/view?usp=sharing',
+  'https://drive.google.com/file/d/1HCCmALeegazc4_96n-Ds-VkVH2zSHJ-Z/view?usp=sharing',
+  'https://drive.google.com/file/d/1iQ8VeCWFuc5ut2XkVid5jJnsav2Cnuo9/view?usp=sharing',
+  'https://drive.google.com/file/d/1j2sgxD7iCGNp0u1AE45helU9nn8j0RUt/view?usp=sharing',
 ];
+
+const heroImages = [
+  '/hero/s3r6.JPG',
+  '/hero/s3r2.JPG',
+  '/hero/s3r1.JPG',
+  '/hero/s3a.JPG',
+  '/hero/IMG_6336.JPG',
+  '/hero/IMG_6336 (1).JPG',
+  '/hero/230A2025.JPG',
+  '/hero/230A1992.JPG',
+  '/hero/230A1957.jpg',
+  '/hero/230A1927.jpg',
+  '/hero/230A1923.jpg',
+  '/hero/230A1849.JPG',
+  '/hero/230A1374.jpg',
+  '/hero/230A1252.JPG',
+  '/hero/8C7A8080.JPG',
+  '/hero/_Y7A7866.JPG',
+  '/hero/_Y7A7857.JPG',
+  '/hero/_Y7A7582 Copy.jpg',
+  '/hero/_Y7A7483.JPG',
+  '/hero/_Y7A7433.JPG',
+  '/hero/_Y7A7126.jpg',
+  '/hero/_Y7A7029.JPG',
+  '/hero/_Y7A7024.JPG',
+  '/hero/season31.JPG',
+  '/hero/sc1.JPG',
+  '/hero/sbb4.JPG',
+  '/hero/sbb3.JPG',
+  '/hero/sbb1.JPG',
+  '/hero/sb10.JPG',
+  '/hero/sb8.JPG',
+  '/hero/sb7.JPG',
+  '/hero/sb6.JPG',
+  '/hero/sb5.JPG',
+  '/hero/sb3.JPG',
+  '/hero/sb2.JPG',
+  '/hero/sb1.JPG',
+  '/hero/saa9.JPG',
+  '/hero/saa8.JPG',
+  '/hero/saa7.JPG',
+  '/hero/saa6.JPG',
+  '/hero/saa5.JPG',
+  '/hero/saa4.JPG',
+  '/hero/saa3.JPG',
+  '/hero/saa2.JPG',
+  '/hero/saa1.JPG',
+  '/hero/sa9.JPG',
+  '/hero/sa8.JPG',
+  '/hero/sa7.JPG',
+  '/hero/sa6.JPG',
+  '/hero/sa3.JPG',
+  '/hero/sa2.JPG',
+  '/hero/sa1.JPG',
+  '/hero/s316.JPG',
+  '/hero/s315.JPG',
+  '/hero/s314.JPG',
+  '/hero/s312.JPG',
+  '/hero/s311.JPG',
+  '/hero/s310.JPG',
+  '/hero/s39.JPG',
+  '/hero/s38.JPG',
+  '/hero/s37.JPG',
+  '/hero/s36.JPG',
+  '/hero/s35.JPG',
+  '/hero/s34.JPG',
+  '/hero/s33.JPG',
+  '/hero/s32.JPG',
+].map((path) => encodeURI(path));
+
+const EXTRA_PHOTOS = [
+  ...heroImages,
+  season1HeroImg,
+  season2Img,
+  season3AboutImg,
+  aboutRunwayImg,
+  moment1,
+  moment2,
+  moment3,
+  moment4,
+  moment5,
+  moment6,
+  moment7,
+  moment8,
+  moment9,
+  moment10,
+];
+
+const MOSAIC_SPANS = [
+  'col-span-2 row-span-2',
+  '',
+  '',
+  'row-span-2',
+  'col-span-2',
+  '',
+  '',
+  'row-span-2',
+  '',
+  'col-span-2',
+  '',
+  '',
+];
+
+const getDriveFileId = (url = '') => {
+  const match =
+    url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) ||
+    url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  return match ? match[1] : null;
+};
+
+const toDrivePreviewUrl = (url = '') => {
+  const id = getDriveFileId(url);
+  return id ? `https://drive.google.com/file/d/${id}/preview` : url;
+};
+
+const imgMods = import.meta.glob('../assets/images/ramp/*.{jpg,JPG,jpeg,JPEG,png,PNG,webp}', {
+  eager: true,
+  import: 'default',
+});
+
+const rampSources = Object.entries(imgMods)
+  .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+  .map(([, src]) => src);
+
+const allPhotoSources = Array.from(new Set([...EXTRA_PHOTOS, ...rampSources]));
+
+const clips = DRIVE_VIDEO_LINKS.map((driveUrl, i) => ({
+  type: 'video',
+  sourceType: 'drive',
+  src: toDrivePreviewUrl(driveUrl),
+  driveUrl,
+  title: `Drive Video ${i + 1}`,
+}));
+
+const FILTERS = [
+  { key: 'image', label: 'Images' },
+  { key: 'video', label: 'Videos' },
+];
+
+function LazyDriveCard({ item, onExpand }) {
+  const cardRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '250px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={cardRef} className="relative aspect-[4/5] w-full overflow-hidden bg-black">
+      {isVisible ? (
+        <iframe
+          src={item.src}
+          title={item.title}
+          loading="lazy"
+          className="h-full w-full border-0"
+          allow="autoplay; fullscreen"
+          allowFullScreen
+        />
+      ) : (
+        <div className="flex h-full w-full flex-col items-center justify-center bg-zinc-950 text-center">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#D4AF37]/30 border-t-[#D4AF37]" />
+          <span className="mt-3 text-[11px] uppercase tracking-[0.2em] text-white/50">
+            Loading video...
+          </span>
+        </div>
+      )}
+
+      <button
+        type="button"
+        onClick={onExpand}
+        aria-label={`Expand ${item.title}`}
+        className="bds-gold-bg absolute bottom-3 right-3 z-10 rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-black shadow-lg transition hover:brightness-110"
+      >
+        Fullscreen View
+      </button>
+    </div>
+  );
+}
 
 function useContinuousScrollMotion() {
   const pageRef = React.useRef(null);
@@ -112,6 +289,40 @@ function GalleryPage() {
   const containerRef = useRef(null);
   const { pageRef, progress } = useContinuousScrollMotion();
 
+  const [filter, setFilter] = useState('image'); // 'image' | 'video'
+  const [brokenSrcs, setBrokenSrcs] = useState(() => new Set());
+  const [open, setOpen] = useState(null);
+  const [visibleCount, setVisibleCount] = useState(32);
+  const touchX = useRef(0);
+
+  const validPhotos = useMemo(
+    () =>
+      allPhotoSources
+        .filter((src) => !brokenSrcs.has(src))
+        .map((src, i) => ({
+          type: 'image',
+          src,
+          title: `Gallery photo ${i + 1}`,
+        })),
+    [brokenSrcs]
+  );
+
+  const fullList = filter === 'video' ? clips : validPhotos;
+  const list = useMemo(() => fullList.slice(0, visibleCount), [fullList, visibleCount]);
+  const cur = open !== null ? fullList[open] : null;
+
+  const handleImageError = (src) => {
+    setBrokenSrcs((prev) => {
+      if (prev.has(src)) return prev;
+      const next = new Set(prev);
+      next.add(src);
+      return next;
+    });
+  };
+
+  const step = (d) =>
+    setOpen((v) => (v === null ? v : (v + d + fullList.length) % fullList.length));
+
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const ctx = gsap.context(() => {
@@ -119,21 +330,25 @@ function GalleryPage() {
       tl.from('.b-sub', { opacity: 0, x: -20, duration: 0.8, ease: 'power2.out' })
         .from('.b-title', { opacity: 0, y: 30, duration: 1, ease: 'power3.out' }, '-=0.4')
         .from('.b-line', { scaleY: 0, transformOrigin: 'top', duration: 0.8 }, '-=0.5');
-
-      gsap.from('.reveal-img', {
-        opacity: 0,
-        y: 40,
-        stagger: 0.1,
-        duration: 0.9,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '.image-grid-section',
-          start: 'top 80%',
-        },
-      });
     }, containerRef);
     return () => ctx.revert();
   }, []);
+
+  useEffect(() => {
+    if (open === null) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(null);
+      if (e.key === 'ArrowRight') step(1);
+      if (e.key === 'ArrowLeft') step(-1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [open, fullList.length]);
 
   const setRefs = (el) => {
     containerRef.current = el;
@@ -166,8 +381,17 @@ function GalleryPage() {
           will-change: transform;
         }
 
+        @keyframes bds-g-in {
+          from { opacity: 0; transform: translateY(16px); }
+          to { opacity: 1; transform: none; }
+        }
+        .bds-g-card {
+          animation: bds-g-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+
         @media (prefers-reduced-motion: reduce) {
           [data-scroll-item] { transform: none !important; transition: none !important; }
+          .bds-g-card { animation: none; }
         }
       `}</style>
 
@@ -187,6 +411,7 @@ function GalleryPage() {
             loop
             muted
             playsInline
+            preload="metadata"
             className="absolute left-0 top-0 h-full w-full object-cover opacity-60"
           >
             <source src={g1} type="video/mp4" />
@@ -217,37 +442,194 @@ function GalleryPage() {
           </div>
         </section>
 
-        {/* --- Head Ramp Photos Section --- */}
-        <section className="image-grid-section mx-auto max-w-screen-2xl px-6 py-16 sm:px-10 lg:px-16">
-          <div className="mb-8" data-scroll-item data-speed="0.04">
-            <p className="bds-gold-text text-xs uppercase tracking-[0.4em]">
-              Season Two · Behind the runway
-            </p>
-
-            <h3 className="mt-3 font-serif text-3xl uppercase sm:text-4xl">
-              Head Ramp Photos
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {rampImages.map((src, idx) => (
-              <div
-                key={`ramp-${idx}`}
-                data-scroll-item
-                data-speed={idx % 2 === 0 ? '0.03' : '-0.03'}
-                className="bds-gold-border reveal-img group overflow-hidden border bg-zinc-950"
+        {/* --- Filter Bar --- */}
+        <div className="sticky top-16 z-40 border-y border-[#D4AF37]/25 bg-black/85 backdrop-blur-md md:top-20">
+          <div
+            className="mx-auto flex max-w-screen-2xl gap-3 overflow-x-auto px-6 py-4 sm:px-10 lg:px-16"
+            style={{ scrollbarWidth: 'none' }}
+          >
+            {FILTERS.map((f) => (
+              <button
+                key={f.key}
+                type="button"
+                onClick={() => {
+                  setFilter(f.key);
+                  setOpen(null);
+                  setVisibleCount(32);
+                }}
+                aria-pressed={filter === f.key}
+                className={`shrink-0 rounded-full border px-6 py-2.5 text-xs font-bold uppercase tracking-[0.2em] transition ${
+                  filter === f.key
+                    ? 'border-[#D4AF37] bg-[#D4AF37] text-black'
+                    : 'border-[#D4AF37]/50 text-[#D4AF37] hover:bg-[#D4AF37]/15'
+                }`}
               >
-                <img
-                  src={src}
-                  alt={`Head ramp photo ${idx + 1}`}
-                  className="aspect-[3/4] w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                  loading="lazy"
-                />
-              </div>
+                {f.label}
+              </button>
             ))}
           </div>
-        </section>
+        </div>
+
+        {/* --- Gallery Section --- */}
+        {filter === 'video' ? (
+          <section className="image-grid-section mx-auto max-w-screen-2xl px-6 py-16 sm:px-10 lg:px-16">
+            {list.length === 0 ? (
+              <p className="text-white/60">No media items available.</p>
+            ) : (
+              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+                {list.map((item, i) => (
+                  <div
+                    key={`${item.type}-${item.src}-${i}`}
+                    style={{ animationDelay: `${(i % 8) * 40}ms` }}
+                    className="bds-gold-border bds-g-card group relative w-full overflow-hidden border bg-zinc-950"
+                  >
+                    <LazyDriveCard item={item} onExpand={() => setOpen(i)} />
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        ) : (
+          <section className="image-grid-section mx-auto max-w-7xl px-3 py-16 md:px-6 md:py-24">
+            {list.length === 0 ? (
+              <p className="text-white/60">No media items available.</p>
+            ) : (
+              <>
+                <div className="grid auto-rows-[150px] grid-flow-dense grid-cols-2 gap-2 sm:auto-rows-[190px] md:auto-rows-[210px] md:grid-cols-4 md:gap-3">
+                  {list.map((item, i) => {
+                    const spanClass = MOSAIC_SPANS[i % MOSAIC_SPANS.length];
+                    return (
+                      <div
+                        key={`${item.type}-${item.src}-${i}`}
+                        style={{ animationDelay: `${(i % 8) * 40}ms` }}
+                        className={`bds-gold-border bds-g-card group relative overflow-hidden rounded-xl border bg-zinc-950 ${spanClass}`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setOpen(i)}
+                          aria-label={`Open ${item.title}`}
+                          className="block h-full w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#f5d35e]"
+                        >
+                          <img
+                            src={item.src}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            onError={() => handleImageError(item.src)}
+                            className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                          />
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {visibleCount < fullList.length && (
+                  <div className="mt-12 flex justify-center">
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount((prev) => prev + 32)}
+                      className="bds-gold-border rounded-full border px-8 py-3 text-xs font-bold uppercase tracking-[0.25em] text-[#f5d35e] transition hover:bg-[#c99824] hover:text-black"
+                    >
+                      Load More
+                    </button>
+                  </div>
+                )}
+              </>
+            )}
+          </section>
+        )}
       </main>
+
+      {/* --- Lightbox (Photos and Drive Videos) --- */}
+      {cur && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Gallery viewer"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 px-4"
+          onClick={() => setOpen(null)}
+          onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+          onTouchEnd={(e) => {
+            const dx = e.changedTouches[0].clientX - touchX.current;
+            if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+          }}
+        >
+          <div className="absolute inset-x-0 top-0 flex items-center justify-between px-5 py-4 text-sm text-white/70">
+            <span className="font-serif text-xl text-[#D4AF37]">
+              {String(open + 1).padStart(2, '0')} / {String(fullList.length).padStart(2, '0')}
+            </span>
+
+            <div className="flex items-center gap-3" onClick={(e) => e.stopPropagation()}>
+              {cur.type === 'video' && cur.driveUrl && (
+                <a
+                  href={cur.driveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bds-gold-bg rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider text-black transition hover:brightness-110"
+                >
+                  Open in Drive ↗
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={() => setOpen(null)}
+                aria-label="Close"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D4AF37] text-xl text-[#D4AF37] transition hover:bg-[#D4AF37] hover:text-black"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              step(-1);
+            }}
+            aria-label="Previous"
+            className="absolute left-3 top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-[#D4AF37] bg-black/60 text-xl text-[#D4AF37] transition hover:bg-[#D4AF37] hover:text-black md:left-8"
+          >
+            ←
+          </button>
+
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="flex max-h-[82vh] w-full max-w-4xl items-center justify-center"
+          >
+            {cur.type === 'image' ? (
+              <img
+                key={cur.src}
+                src={cur.src}
+                alt={cur.title}
+                className="max-h-[82vh] max-w-[92vw] rounded-lg object-contain"
+              />
+            ) : (
+              <iframe
+                key={cur.src}
+                src={cur.src}
+                title={cur.title}
+                className="aspect-video max-h-[80vh] w-full rounded-lg border border-[#D4AF37]/40 bg-black"
+                allow="autoplay; fullscreen"
+                allowFullScreen
+              />
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              step(1);
+            }}
+            aria-label="Next"
+            className="absolute right-3 top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-[#D4AF37] bg-black/60 text-xl text-[#D4AF37] transition hover:bg-[#D4AF37] hover:text-black md:right-8"
+          >
+            →
+          </button>
+        </div>
+      )}
     </>
   );
 }

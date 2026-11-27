@@ -7,17 +7,6 @@ import season2Img from '../assets/images/season2/IMG_5236.JPG';
 import season3AboutImg from '../assets/images/bds-aboutus.webp';
 import aboutRunwayImg from '../assets/images/hero/230A1927.jpg';
 
-import hero1 from '../assets/images/hero/_Y7A7126.jpg';
-import hero2 from '../assets/images/hero/_Y7A7433.JPG';
-import hero3 from '../assets/images/hero/_Y7A7582 - Copy.jpg';
-import hero4 from '../assets/images/hero/8C7A8080.JPG';
-import hero5 from '../assets/images/hero/230A1252.JPG';
-import hero6 from '../assets/images/hero/230A1374.JPG';
-import hero7 from '../assets/images/hero/230A1849.JPG';
-import hero8 from '../assets/images/hero/230A1927.jpg';
-import hero9 from '../assets/images/hero/230A1992.JPG';
-import hero10 from '../assets/images/hero/230A2025.JPG';
-
 import moment1 from '../assets/images/Image-329.jpg';
 import moment2 from '../assets/images/Image-752.jpg';
 import moment3 from '../assets/images/img000.jpg';
@@ -33,6 +22,63 @@ const ACCENT = '#d4af37';
 const S1 = season1HeroImg;
 const S2 = season2Img;
 const S3 = season3AboutImg;
+
+const pickedRampPhotos = [
+  season1HeroImg,
+  season2Img,
+  aboutRunwayImg,
+  '/hero/_Y7A7024.JPG',
+  '/hero/_Y7A7029.JPG',
+   '/hero/s3r1.JPG',
+  '/hero/s3r2.JPG',
+  '/hero/s3r6.JPG',
+  '/hero/s32.JPG',
+  '/hero/s33.JPG',
+  '/hero/_Y7A7126.jpg',
+  '/hero/_Y7A7433.JPG',
+  '/hero/_Y7A7483.JPG',
+  '/hero/IMG_6336 (1).JPG',
+  '/hero/_Y7A7866.JPG',
+  '/hero/sb5.JPG',
+  '/hero/230A1252.JPG',
+  '/hero/230A1923.jpg',
+  '/hero/sbb3.JPG',
+  '/hero/230A2025.JPG',
+ 
+  '/hero/s34.JPG',
+  '/hero/s35.JPG',
+  '/hero/s36.JPG',
+  '/hero/s38.JPG',
+].map((path) => (typeof path === 'string' && path.startsWith('/') ? encodeURI(path) : path));
+
+const totalGalleryCount = pickedRampPhotos.length;
+const galleryTileSpans = [
+  'col-span-2 row-span-2',
+  '',
+  'row-span-2',
+  '',
+  'col-span-2',
+  '',
+  'row-span-2',
+  '',
+  '',
+  'col-span-2',
+  '',
+  '',
+  'row-span-2',
+  '',
+  '',
+  'col-span-2',
+  '',
+  '',
+  'row-span-2',
+  '',
+  '',
+  '',
+  '',
+  '',
+];
+
 
 /* Facts checked against press coverage. Confirm Season 3 exact dates. */
 const seasons = [
@@ -59,20 +105,28 @@ const seasons = [
   },
 ];
 
+/* Images from public/hero */
 const heroImages = [
-  hero1,
-  hero2,
-  hero3,
-  hero4,
-  hero5,
-  hero6,
-  hero7,
-  hero8,
-  hero9,
-  hero10,
-];
+  '/hero/saa5.JPG',
+  '/hero/saa4.JPG',
+  '/hero/saa8.JPG',
+  '/hero/sbb3.JPG',
+  '/hero/s3a.JPG',
+  '/hero/season31.JPG',
+  '/hero/230A1374.jpg',
+  '/hero/230A1849.JPG',
+  '/hero/sa2.JPG',
+  '/hero/sa3.JPG',
+  '/hero/s32.JPG',
+  '/hero/s33.JPG',
+  '/hero/s34.JPG',
+  '/hero/s35.JPG',
+  '/hero/s37.JPG',
+  '/hero/s310.JPG',
+  '/hero/IMG_6336 (1).JPG',
+].map((path) => encodeURI(path));
 
-/* Hero: two photo columns using only the hero folder images */
+/* Hero: two photo columns using only the public/hero folder images */
 const colA = heroImages.filter((_, idx) => idx % 2 === 0);
 const colB = heroImages.filter((_, idx) => idx % 2 !== 0);
 
@@ -128,7 +182,9 @@ function useContinuousScrollMotion() {
       const docHeight = document.documentElement.scrollHeight - vh;
       const scrollY = window.scrollY;
 
-      setProgress(docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0);
+      setProgress(
+        docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0
+      );
 
       const items = document.querySelectorAll('[data-scroll-item]');
       items.forEach((el) => {
@@ -167,6 +223,30 @@ function useContinuousScrollMotion() {
   }, []);
 
   return { pageRef, progress };
+}
+
+function BrandCard({ item }) {
+  return (
+    <div className="bds-gold-border flex h-24 w-64 shrink-0 items-center gap-4 rounded-2xl border bg-black/90 px-5 py-3 shadow-lg transition hover:border-[#f5d35e] md:h-28 md:w-72">
+      {item.logo ? (
+        <img
+          src={item.logo}
+          alt={item.name}
+          className="h-12 w-12 shrink-0 rounded-full border border-[#d4af37]/40 object-cover"
+        />
+      ) : (
+        <span className="bds-gold-bg bds-d flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl font-semibold text-black">
+          {item.name.charAt(0)}
+        </span>
+      )}
+      <div className="min-w-0">
+        <span className="bds-gold-text block text-[10px] font-semibold uppercase tracking-[0.25em]">
+          {item.tag}
+        </span>
+        <p className="mt-1 truncate text-sm font-medium text-white md:text-base">{item.name}</p>
+      </div>
+    </div>
+  );
 }
 
 function HomePage() {
@@ -242,6 +322,7 @@ function HomePage() {
         .bds-pass:hover { animation-play-state: paused; }
         @keyframes bds-spin { to { transform: rotate(360deg); } }
         .bds-cols:hover .bds-col { animation-play-state: paused; }
+        .bds-brand-track:hover { animation-play-state: paused; }
 
         /* Brushed Metallic Gold matching reference texture */
         .bds-gold-bg {
@@ -263,7 +344,7 @@ function HomePage() {
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .bds-col, .bds-tick, .bds-spin, .bds-pass { animation: none !important; }
+          .bds-col, .bds-tick, .bds-brand-track, .bds-spin, .bds-pass { animation: none !important; }
           [data-scroll-item] { transform: none !important; transition: none !important; }
         }
       `}</style>
@@ -318,7 +399,7 @@ function HomePage() {
               <div key={ci} className="overflow-hidden">
                 <div
                   className="bds-col flex flex-col gap-3"
-                  style={{ animation: `${ci ? 'bds-down' : 'bds-up'} 40s linear infinite` }}
+                  style={{ animation: `${ci ? 'bds-down' : 'bds-up'} 95s linear infinite` }}
                 >
                   {[...col, ...col].map((src, i) => (
                     <img
@@ -721,7 +802,80 @@ function HomePage() {
             </div>
           </div>
         </section>
+{/* ═════ GALLERY: mosaic preview + full gallery CTA ═════ */}
+      <section className="bds-gold-border border-t bg-black px-3 py-16 text-white md:px-6 md:py-24" aria-label="Gallery">
+        <div className="mx-auto max-w-7xl">
+          <div
+            className="mb-10 flex flex-wrap items-end justify-between gap-6 px-2"
+            data-scroll-item
+            data-speed="0.04"
+          >
+            <div>
+              <p className="bds-gold-text text-[10px] font-bold uppercase tracking-[0.5em]">
+                Gallery
+              </p>
+              <h2 className="bds-d mt-2 text-4xl uppercase leading-[.96] sm:text-5xl md:text-6xl">
+                Every season, <span className="bds-gold-text">every look.</span>
+              </h2>
+              <p className="mt-3 max-w-md text-sm font-light leading-7 text-white/60 md:text-base">
+                A glimpse of the runway. See every photo and video in the full gallery.
+              </p>
+            </div>
+            <a
+              href="/gallery"
+              className="bds-gold-bg group inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-sm font-medium text-black transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f5d35e]"
+            >
+              View full gallery
+              <span className="transition-transform duration-300 group-hover:translate-x-1.5">→</span>
+            </a>
+          </div>
 
+          <div className="grid auto-rows-[150px] grid-flow-dense grid-cols-2 gap-2 sm:auto-rows-[190px] md:auto-rows-[210px] md:grid-cols-4 md:gap-3">
+            {pickedRampPhotos.map((src, i) => (
+              <a
+                key={`${src}-${i}`}
+                href="/gallery"
+                aria-label={`Open the gallery, photo ${i + 1}`}
+                data-scroll-item
+                data-speed={i % 2 === 0 ? '0.03' : '-0.03'}
+                className={`bds-gold-border group relative block overflow-hidden rounded-xl border bg-zinc-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#f5d35e] ${
+                  galleryTileSpans[i] || ''
+                }`}
+              >
+                <img
+                  src={src}
+                  alt=""
+                  loading="lazy"
+                  className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                />
+                <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/70 text-sm text-[#f5d35e] opacity-0 transition-all duration-500 group-hover:opacity-100">
+                  ↗
+                </span>
+              </a>
+            ))}
+
+            <a
+              href="/gallery"
+              className="bds-gold-bg group relative col-span-2 flex flex-col justify-between overflow-hidden rounded-xl p-5 text-black transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f5d35e] md:p-7"
+            >
+              <span className="text-xs font-medium uppercase tracking-[0.3em]">
+                {`${totalGalleryCount} photos and videos`}
+              </span>
+              <span className="flex items-end justify-between gap-4">
+                <span className="bds-d text-3xl uppercase leading-[.95] md:text-4xl">
+                  See the
+                  <br />
+                  full gallery
+                </span>
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-black text-xl text-[#f5d35e] transition-transform duration-300 group-hover:translate-x-1.5 md:h-14 md:w-14">
+                  →
+                </span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
         {/* ═════ TRUSTED BRANDS: Creative Dual-Row Marquee + Filter ═════ */}
         <section
           className="bds-gold-border overflow-hidden border-t bg-[#0b0b0b] py-16 text-white md:py-24"
