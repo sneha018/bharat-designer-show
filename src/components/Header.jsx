@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import logo from '../assets/images/bharat-logo.png';
-import menuHeroImg from '../assets/images/hero/_Y7A7866.JPG';
 
 const menuLinks = [
   { name: 'Home', href: '/' },
@@ -275,7 +274,7 @@ function Header() {
           {/* Feature panel (large screens) */}
           <aside className="hidden min-h-0 flex-col justify-between lg:flex">
             <img
-              src={menuHeroImg}
+              src="/hero/IMG_6336.JPG"
               alt="Bharat Designer Show runway"
               className="bds-gold-border h-[62%] w-full rounded-t-full border-t object-cover object-top"
             />
